@@ -1729,4 +1729,36 @@ addEventListener('load',()=>{if(HAS)ScrollTrigger.refresh();});
      request again (answered from the browser's cache), kept as a safety net in case a script-made link is ever refused. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&amp;family=Noto+Serif+Display:ital,wght@0,300;1,300;1,400&amp;display=swap">
 
+<script>
+/* GoatCounter: counts each view of the site, by its section (#villa → /villa), from ilkecanovet.com only.
+   A device that opens ilkecanovet.com/#beni-sayma is no longer counted; ilkecanovet.com/#beni-say counts it again. */
+(function(){
+  var K='skipgc',G='https://ilkecanovet.goatcounter.com/count';
+  function skip(){try{return localStorage.getItem(K)==='t'}catch(e){return false}}
+  function toggle(){
+    var h=location.hash;if(h!=='#beni-sayma'&&h!=='#beni-say')return false;
+    var off=h==='#beni-sayma';
+    try{off?localStorage.setItem(K,'t'):localStorage.removeItem(K)}catch(e){}
+    try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+    var d=document.createElement('div');d.setAttribute('role','status');
+    d.textContent=off?'Bu cihazdan yapılan ziyaretler artık sayılmıyor.':'Bu cihazdan yapılan ziyaretler yeniden sayılıyor.';
+    d.style.cssText='position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483647;background:#14120f;color:#f1ece3;border:1px solid #d6b47a;padding:14px 22px;font:14px/1.45 Jost,system-ui,sans-serif;letter-spacing:.03em;max-width:calc(100% - 32px);text-align:center';
+    document.body.appendChild(d);setTimeout(function(){d.remove()},6000);return true;
+  }
+  toggle();
+  if(/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname)||location.protocol==='file:')return;
+  var last='',first=true;
+  function path(){var r=location.hash.replace(/^#\/?/,'').split(/[?&]/)[0];return r?'/'+r:location.pathname}
+  function hit(){
+    if(skip()||!window.goatcounter||!window.goatcounter.count)return;
+    var p=path();if(p===last)return;last=p;
+    var v={path:p,title:document.title};if(!first)v.referrer=location.origin+'/';
+    first=false;window.goatcounter.count(v);
+  }
+  window.goatcounter={no_onload:true};
+  var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter',G);
+  s.onload=function(){setTimeout(hit,400)};document.head.appendChild(s);
+  addEventListener('hashchange',function(){if(!toggle())setTimeout(hit,500)});
+})();
+</script>
 </body></html>
