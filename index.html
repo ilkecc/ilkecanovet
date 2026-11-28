@@ -1748,16 +1748,16 @@ addEventListener('load',()=>{if(HAS)ScrollTrigger.refresh();});
   toggle();
   if(/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname)||location.protocol==='file:')return;
   var last='',first=true;
-  function path(){var r=location.hash.replace(/^#\/?/,'').split(/[?&]/)[0];return r?'/'+r:location.pathname}
+  function path(){var r=location.hash.replace(/^#\/?/,'').split(/[?&]/)[0];if(r==='ana-sayfa')r='';return r?'/'+r:location.pathname}
   function hit(){
     if(skip()||!window.goatcounter||!window.goatcounter.count)return;
     var p=path();if(p===last)return;last=p;
-    var v={path:p,title:document.title};if(!first)v.referrer=location.origin+'/';
+    var v={path:p};if(!first)v.referrer=location.origin+'/';
     first=false;window.goatcounter.count(v);
   }
   window.goatcounter={no_onload:true};
   var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter',G);
-  s.onload=function(){setTimeout(hit,400)};document.head.appendChild(s);
+  s.onload=function(){setTimeout(hit,900)};document.head.appendChild(s);
   addEventListener('hashchange',function(){if(!toggle())setTimeout(hit,500)});
 })();
 </script>
